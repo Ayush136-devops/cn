@@ -1,24 +1,4 @@
-// ======================================================================
-// CRC - Sender & Receiver (UDP)
-// This file contains 2 programs. Split it into 2 separate files:
-//   1. CRCReceiver.java   (RECEIVER - run FIRST in Terminal 1)
-//   2. CRCSender.java   (SENDER - run SECOND in Terminal 2)
-// Copy each part (between its START and END lines) into its own file,
-// with exactly the file name shown (it must match the class name).
-//
-// HOW TO RUN:
-//   Compile:  javac CRCReceiver.java CRCSender.java
-//   Terminal 1 (RECEIVER):  java CRCReceiver
-//   Terminal 2 (SENDER):  java CRCSender
-//   Note: Enter the same generator (e.g. 1011) in both. Start the receiver first.
-//   Wireshark filter:  udp.port == 6000
-// ======================================================================
-
-
-// ======================================================================
-// ----- START OF FILE 1: CRCReceiver.java -----
-// RECEIVER - run FIRST in Terminal 1  ->  java CRCReceiver
-// ======================================================================
+// CRCReceiver.java
 
 import java.net.*;
 import java.util.Scanner;
@@ -166,15 +146,8 @@ public class CRCReceiver {
     }
 }
 
-// ======================================================================
-// ----- END OF FILE 1: CRCReceiver.java -----
-// ======================================================================
 
-
-// ======================================================================
-// ----- START OF FILE 2: CRCSender.java -----
-// SENDER - run SECOND in Terminal 2  ->  java CRCSender
-// ======================================================================
+// CRCSender.java
 
 import java.net.*;
 import java.util.Scanner;
@@ -320,7 +293,3 @@ public class CRCSender {
         sc.close();
     }
 }
-
-// ======================================================================
-// ----- END OF FILE 2: CRCSender.java -----
-// ======================================================================

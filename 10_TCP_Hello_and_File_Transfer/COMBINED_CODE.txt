@@ -1,24 +1,4 @@
-// ======================================================================
-// TCP Say Hello & File Transfer - Server & Client
-// This file contains 2 programs. Split it into 2 separate files:
-//   1. ServerTCP.java   (SERVER - run FIRST in Terminal 1)
-//   2. ClientTCP.java   (CLIENT - run SECOND in Terminal 2)
-// Copy each part (between its START and END lines) into its own file,
-// with exactly the file name shown (it must match the class name).
-//
-// HOW TO RUN:
-//   Compile:  javac ServerTCP.java ClientTCP.java
-//   Terminal 1 (SERVER):  java ServerTCP
-//   Terminal 2 (CLIENT):  java ClientTCP
-//   Note: All menu choices are typed in the SERVER terminal.
-//   Wireshark filter:  tcp.port == 5000
-// ======================================================================
-
-
-// ======================================================================
-// ----- START OF FILE 1: ServerTCP.java -----
-// SERVER - run FIRST in Terminal 1  ->  java ServerTCP
-// ======================================================================
+// ServerTCP.java
 
 import java.io.*;
 import java.net.*;
@@ -225,15 +205,8 @@ public class ServerTCP {
     }
 }
 
-// ======================================================================
-// ----- END OF FILE 1: ServerTCP.java -----
-// ======================================================================
 
-
-// ======================================================================
-// ----- START OF FILE 2: ClientTCP.java -----
-// CLIENT - run SECOND in Terminal 2  ->  java ClientTCP
-// ======================================================================
+// ClientTCP.java
 
 import java.io.*;
 import java.net.*;
@@ -429,7 +402,3 @@ public class ClientTCP {
         }
     }
 }
-
-// ======================================================================
-// ----- END OF FILE 2: ClientTCP.java -----
-// ======================================================================

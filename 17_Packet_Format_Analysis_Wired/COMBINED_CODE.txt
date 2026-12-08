@@ -1,24 +1,4 @@
-// ======================================================================
-// Packet Format Analysis (Wired) - Server & Client
-// This file contains 2 programs. Split it into 2 separate files:
-//   1. Server.java   (SERVER - run FIRST in Terminal 1)
-//   2. Client.java   (CLIENT - run SECOND in Terminal 2)
-// Copy each part (between its START and END lines) into its own file,
-// with exactly the file name shown (it must match the class name).
-//
-// HOW TO RUN:
-//   Compile:  javac Server.java Client.java
-//   Terminal 1 (SERVER):  java Server
-//   Terminal 2 (CLIENT):  java Client
-//   Note: No input needed. For a wired network use 2 PCs on LAN: change IP in Client.java to the server PC's IP.
-//   Wireshark filter:  tcp.port == 5000 || udp.port == 6000
-// ======================================================================
-
-
-// ======================================================================
-// ----- START OF FILE 1: Server.java -----
-// SERVER - run FIRST in Terminal 1  ->  java Server
-// ======================================================================
+// Server.java
 
 import java.io.*;
 import java.net.*;
@@ -97,15 +77,8 @@ public class Server {
     }
 }
 
-// ======================================================================
-// ----- END OF FILE 1: Server.java -----
-// ======================================================================
 
-
-// ======================================================================
-// ----- START OF FILE 2: Client.java -----
-// CLIENT - run SECOND in Terminal 2  ->  java Client
-// ======================================================================
+// Client.java
 
 import java.io.*;
 import java.net.*;
@@ -178,7 +151,3 @@ public class Client {
         udpSocket.close();
     }
 }
-
-// ======================================================================
-// ----- END OF FILE 2: Client.java -----
-// ======================================================================

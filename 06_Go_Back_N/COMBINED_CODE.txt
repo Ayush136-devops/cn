@@ -1,24 +1,4 @@
-// ======================================================================
-// Go-Back-N - Sender & Receiver (TCP)
-// This file contains 2 programs. Split it into 2 separate files:
-//   1. ReceiverGBN.java   (RECEIVER - run FIRST in Terminal 1)
-//   2. SenderGBN.java   (SENDER - run SECOND in Terminal 2)
-// Copy each part (between its START and END lines) into its own file,
-// with exactly the file name shown (it must match the class name).
-//
-// HOW TO RUN:
-//   Compile:  javac ReceiverGBN.java SenderGBN.java
-//   Terminal 1 (RECEIVER):  java ReceiverGBN
-//   Terminal 2 (SENDER):  java SenderGBN
-//   Note: Type the lost frame in the receiver and WAIT for 'Waiting for sender...' before starting the sender. Example: 6 frames, window 4, lose frame 1.
-//   Wireshark filter:  tcp.port == 3333
-// ======================================================================
-
-
-// ======================================================================
-// ----- START OF FILE 1: ReceiverGBN.java -----
-// RECEIVER - run FIRST in Terminal 1  ->  java ReceiverGBN
-// ======================================================================
+// ReceiverGBN.java
 
 import java.io.*;
 import java.net.*;
@@ -122,15 +102,8 @@ public class ReceiverGBN {
     }
 }
 
-// ======================================================================
-// ----- END OF FILE 1: ReceiverGBN.java -----
-// ======================================================================
 
-
-// ======================================================================
-// ----- START OF FILE 2: SenderGBN.java -----
-// SENDER - run SECOND in Terminal 2  ->  java SenderGBN
-// ======================================================================
+// SenderGBN.java
 
 import java.io.*;
 import java.net.*;
@@ -243,7 +216,3 @@ public class SenderGBN {
         sc.close();
     }
 }
-
-// ======================================================================
-// ----- END OF FILE 2: SenderGBN.java -----
-// ======================================================================

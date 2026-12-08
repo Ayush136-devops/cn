@@ -1,24 +1,4 @@
-// ======================================================================
-// Hamming Code - Sender & Receiver (UDP)
-// This file contains 2 programs. Split it into 2 separate files:
-//   1. HammingReceiver.java   (RECEIVER - run FIRST in Terminal 1)
-//   2. HammingSender.java   (SENDER - run SECOND in Terminal 2)
-// Copy each part (between its START and END lines) into its own file,
-// with exactly the file name shown (it must match the class name).
-//
-// HOW TO RUN:
-//   Compile:  javac HammingReceiver.java HammingSender.java
-//   Terminal 1 (RECEIVER):  java HammingReceiver
-//   Terminal 2 (SENDER):  java HammingSender
-//   Note: Start the receiver, wait for 'Waiting for sender...', then run the sender.
-//   Wireshark filter:  udp.port == 5000
-// ======================================================================
-
-
-// ======================================================================
-// ----- START OF FILE 1: HammingReceiver.java -----
-// RECEIVER - run FIRST in Terminal 1  ->  java HammingReceiver
-// ======================================================================
+// HammingReceiver.java
 
 import java.net.*;
 
@@ -144,15 +124,8 @@ public class HammingReceiver {
     }
 }
 
-// ======================================================================
-// ----- END OF FILE 1: HammingReceiver.java -----
-// ======================================================================
 
-
-// ======================================================================
-// ----- START OF FILE 2: HammingSender.java -----
-// SENDER - run SECOND in Terminal 2  ->  java HammingSender
-// ======================================================================
+// HammingSender.java
 
 import java.net.*;
 import java.util.Scanner;
@@ -289,7 +262,3 @@ public class HammingSender {
         sc.close();
     }
 }
-
-// ======================================================================
-// ----- END OF FILE 2: HammingSender.java -----
-// ======================================================================
