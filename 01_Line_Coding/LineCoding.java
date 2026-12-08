@@ -1,204 +1,165 @@
 import java.util.Scanner;
 
-
 public class LineCoding {
-    // A.
-    public static String unipolarNRZ(String bit) {
-        String result = "";
-        for (int i = 0; i < bit.length(); i++) {
-            if (bit.charAt(i) == '1') {
-                result += "+V ";
-            }
-            else {
-                result += "0 ";
-            }
+
+    // Every bit is split into 2 halves. Each half stores a level:
+    //  +1 = +V,  0 = zero,  -1 = -V
+
+    // Draws the levels as a waveform:
+    //  '-' = high (+V)   '_' = low   ' ' = zero (3-level codes)   '|' = transition
+    // threeLevel = true  -> +V, 0, -V   (0 drawn as space)
+    // threeLevel = false -> only 2 levels (low drawn as '_')
+    static String draw(int[] level, boolean threeLevel) {
+        String out = "";
+        for (int i = 0; i < level.length; i++) {
+            char c;
+            if (level[i] == 1)
+                c = '-';
+            else if (level[i] == -1 || !threeLevel)
+                c = '_';
+            else
+                c = ' ';
+
+            // '|' when the level changes from the previous half
+            if (i > 0 && level[i] != level[i - 1])
+                out += "|" + c + c;
+            else
+                out += "" + c + c + c;
         }
-        return result;
+        return out;
     }
 
+    // ---------------- a) Unipolar and Polar ----------------
 
-    public static String polarNRZ(String bit) {
-        String result = "";
-        for (int i = 0; i < bit.length(); i++) {
-            if (bit.charAt(i) == '1') {
-                result += "V/2 ";
-            }
-            else {
-                result += "-V/2 ";
-            }
+    // Unipolar NRZ: 1 -> +V, 0 -> 0
+    static int[] unipolarNRZ(String bits) {
+        int[] lv = new int[bits.length() * 2];
+        for (int i = 0; i < bits.length(); i++) {
+            int v = (bits.charAt(i) == '1') ? 1 : 0;
+            lv[2 * i] = v;
+            lv[2 * i + 1] = v;
         }
-        return result;
+        return lv;
     }
 
-
-    public static String polarRZ(String bit) {
-        String result = "";
-        for (int i = 0; i< bit.length(); i++) {
-            if (bit.charAt(i) == '1') {
-                result += "+V/2 0 ";
-            }
-            else {
-                result += "-V/2 0 ";
-            }
+    // Polar NRZ: 1 -> +V, 0 -> -V (whole bit)
+    static int[] polarNRZ(String bits) {
+        int[] lv = new int[bits.length() * 2];
+        for (int i = 0; i < bits.length(); i++) {
+            int v = (bits.charAt(i) == '1') ? 1 : -1;
+            lv[2 * i] = v;
+            lv[2 * i + 1] = v;
         }
-        return result;
+        return lv;
     }
 
-
-    // B.
-    public static String NRZL (String bit, int counter) {
-        // Case-1: 1-> +V/2, 0-> -V/2
-        String result = "";
-        if (counter == 1) {
-            for (int i = 0; i < bit.length(); i++) {
-                if (bit.charAt(i) == '1') {
-                    result += "+V/2 ";
-                }
-                else {
-                    result += "-V/2 ";
-                }
-            }
+    // Polar RZ: 1 -> +V then 0, 0 -> -V then 0 (returns to zero mid-bit)
+    static int[] polarRZ(String bits) {
+        int[] lv = new int[bits.length() * 2];
+        for (int i = 0; i < bits.length(); i++) {
+            lv[2 * i] = (bits.charAt(i) == '1') ? 1 : -1;
+            lv[2 * i + 1] = 0;
         }
-        // Case-0: 1-> -V/2, 0 -> +V/2
-        else if (counter == 0){
-            for (int i = 0; i < bit.length(); i++) {
-                if (bit.charAt(i) == '1') {
-                    result += "-V/2 ";
-                }
-                else {
-                    result += "+V/2 ";
-                }
-            }
-        }
-
-
-        return result;
+        return lv;
     }
 
+    // ---------------- b) NRZ, NRZ-I, Bipolar ----------------
 
-    public static String NRZI (String bit) {    //Invert at 1, continue at 0
-        String result = "";
-        int flag = 0;
-
-
-        for (int i = 0; i < bit.length(); i++) {
-            if (bit.charAt(i) == '1') {
-                if (flag == 0) {
-                    result += "-V/2 ";
-                    flag = 1;
-                }
-                else {
-                    result += "+V/2 ";
-                    flag = 0;
-                }
-            }
-            else {
-                if (flag == 0) {
-                    result += "+V/2 ";
-                    flag = 0;
-                }
-                else {
-                    result += "-V/2 ";
-                    flag = 1;
-                }
-            }
-        }
-
-
-        return result;
+    // NRZ-L: level depends on the bit -> 1 -> +V, 0 -> -V
+    static int[] nrzL(String bits) {
+        return polarNRZ(bits);          // NRZ-L is the polar NRZ scheme
     }
 
-
-    public static String bipolarami(String bit) {
-        int flag = 1;
-        String result = "";
-        for (int i = 0; i < bit.length(); i++) {
-            if (bit.charAt(i) == '0') {
-                result += "0 ";
-            }
-            else {
-                if (flag == 1) {
-                    result += "+V/2 ";
-                    flag = 0;
-                }
-                else {
-                    result += "-V/2 ";
-                    flag = 1;
-                }
-            }
+    // NRZ-I: 1 -> invert the level, 0 -> keep the same level
+    static int[] nrzI(String bits) {
+        int[] lv = new int[bits.length() * 2];
+        int v = 1;                      // assume line starts at +V
+        for (int i = 0; i < bits.length(); i++) {
+            if (bits.charAt(i) == '1')
+                v = -v;                 // invert on 1
+            lv[2 * i] = v;
+            lv[2 * i + 1] = v;
         }
-        return result;
+        return lv;
     }
 
-
-    //C.
-    public static String manchester(String bit) {
-        String result = "";
-        for (int i = 0; i < bit.length(); i++) {
-            if (bit.charAt(i) == '1') {
-                result += "L -> H (-V -> V) ";
+    // Bipolar AMI: 0 -> 0, 1 -> alternates between +V and -V
+    static int[] bipolarAMI(String bits) {
+        int[] lv = new int[bits.length() * 2];
+        int next = 1;                   // first 1 is +V
+        for (int i = 0; i < bits.length(); i++) {
+            int v = 0;
+            if (bits.charAt(i) == '1') {
+                v = next;
+                next = -next;
             }
-            else {
-                result += "H -> L (V -> -V) ";
-            }
+            lv[2 * i] = v;
+            lv[2 * i + 1] = v;
         }
-        return result;
+        return lv;
     }
 
+    // ---------------- c) Manchester ----------------
 
-    public static String differentialmanchester(String bit) {
-        String result = "";
-        int flag = 1;   //1-> H, 0-> L
-        for (int i = 0; i < bit.length(); i++) {
-            if (bit.charAt(i) == '1') {
-                if (flag == 1) {
-                    result += "H -> L (V -> -V) ";
-                    flag = 0;
-                }
-                else {
-                    result += "L -> H (-V -> V) ";
-                    flag = 1;
-                }
-            }
-            else {
-                if (flag == 1) {
-                    result += "L -> H (-V -> V) ";
-                    flag = 0;
-                }
-                else {
-                    result += "H -> L (V -> -V) ";
-                    flag = 1;
-                }
-            }
+    // Manchester (IEEE 802.3): 0 -> High to Low, 1 -> Low to High
+    static int[] manchester(String bits) {
+        int[] lv = new int[bits.length() * 2];
+        for (int i = 0; i < bits.length(); i++) {
+            int first = (bits.charAt(i) == '1') ? -1 : 1;
+            lv[2 * i] = first;
+            lv[2 * i + 1] = -first;
         }
-
-
-        return result;
+        return lv;
     }
 
+    // Differential Manchester: always a transition in the middle.
+    // 0 -> transition at the start of the bit, 1 -> no transition at start
+    static int[] differentialManchester(String bits) {
+        int[] lv = new int[bits.length() * 2];
+        int v = 1;                      // assume line was high before first bit
+        for (int i = 0; i < bits.length(); i++) {
+            if (bits.charAt(i) == '0')
+                v = -v;                 // transition at start for 0
+            lv[2 * i] = v;
+            lv[2 * i + 1] = -v;         // mid-bit transition
+            v = -v;
+        }
+        return lv;
+    }
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter 1 for NRZ-L (1-> +V/2, 0-> -V/2) or 0 for NRZ-L (1-> -V/2, 0 -> +V/2): ");
-        int choice = scanner.nextInt();
+        Scanner sc = new Scanner(System.in);
 
-
-        System.out.print("Enter bits: ");
-        String bitsin = scanner.next();
-
-
-        System.out.println("Unipolar NRZ: " + unipolarNRZ(bitsin));
-        System.out.println("Polar NRZ: " + polarNRZ(bitsin));
-        System.out.println("Polar RZ: " + polarRZ(bitsin));
-        if (choice == 1) {
-            System.out.println("NRZ-L: " + NRZL(bitsin, 1));
+        String bits;
+        while (true) {
+            System.out.print("Enter bits (only 0 and 1): ");
+            bits = sc.next();
+            if (bits.matches("[01]+"))
+                break;
+            System.out.println("Invalid input, try again.");
         }
-        else if (choice == 0) {
-            System.out.println("NRZ-L: " + NRZL(bitsin, 0));
-        }
-        System.out.println("NRZ-I: " + NRZI(bitsin));
-        System.out.println("Bipolar AMI: " + bipolarami(bitsin));  
-        System.out.println("Manchester: " + manchester(bitsin));
-        System.out.println("Differential Manchester: " + differentialmanchester(bitsin));
+
+        // Each bit is 6 characters wide, so print each bit centred above its wave
+        String header = "";
+        for (char b : bits.toCharArray())
+            header += "  " + b + "   ";
+
+        System.out.println();
+        System.out.println("'-' = +V   '_' = -V (or 0 in Unipolar)   ' ' = 0   '|' = transition");
+        System.out.println();
+        System.out.println("Bits                    : " + header);
+        System.out.println("--- a) Unipolar & Polar ---");
+        System.out.println("Unipolar NRZ            : " + draw(unipolarNRZ(bits), false));
+        System.out.println("Polar NRZ               : " + draw(polarNRZ(bits), false));
+        System.out.println("Polar RZ                : " + draw(polarRZ(bits), true));
+        System.out.println("--- b) NRZ, NRZ-I, Bipolar ---");
+        System.out.println("NRZ-L                   : " + draw(nrzL(bits), false));
+        System.out.println("NRZ-I                   : " + draw(nrzI(bits), false));
+        System.out.println("Bipolar AMI             : " + draw(bipolarAMI(bits), true));
+        System.out.println("--- c) Manchester ---");
+        System.out.println("Manchester              : " + draw(manchester(bits), false));
+        System.out.println("Differential Manchester : " + draw(differentialManchester(bits), false));
+
+        sc.close();
     }
 }
