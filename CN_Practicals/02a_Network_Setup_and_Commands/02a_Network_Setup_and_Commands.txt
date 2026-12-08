@@ -1,0 +1,30 @@
+Q. Setting up small computer networks and Hands on networking commands:
+a) Set up a small wired and wireless network of 2 to 4 computers using Hub/Switch Access point. It includes installation of LAN Cards, Preparation of Cables/ Installation and Configuration of Access Point, Assigning unique IP addresses and use of ping utility. Hands on for network commands - ping, pathping, ipconfig/ifconfig, arp, netstat, nbtstat, nslookup, route, traceroute/tracert, nmap.
+
+Step-1: Connecting devices using Ethernet
+
+Step-2: Assigning IP Addresses
+  Setting | PC0 | PC1 | PC2
+  IPv4 Address | 192.168.1.1 | 192.168.1.2 | 192.168.1.3
+  Subnet Mask | 255.255.255.0 | 255.255.255.0 | 255.255.255.0
+  Default Gateway | 0.0.0.0 | 0.0.0.0 | 0.0.0.0
+  DNS Server | 0.0.0.0 | 0.0.0.0 | 0.0.0.0
+
+Step-3: Ping to confirm connection
+In PC0
+
+Step-4: Simulation
+----------------------------------------
+
+COMMANDS
+========
+ping
+pathping
+ipconfig
+arp (address resolution protocol)
+netstat
+nbtstat
+nslookup
+route
+tracert
+nmap
