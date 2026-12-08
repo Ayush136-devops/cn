@@ -1,0 +1,184 @@
+// ======================================================================
+// Packet Format Analysis (Wired) - Server & Client
+// This file contains 2 programs. Split it into 2 separate files:
+//   1. Server.java   (SERVER - run FIRST in Terminal 1)
+//   2. Client.java   (CLIENT - run SECOND in Terminal 2)
+// Copy each part (between its START and END lines) into its own file,
+// with exactly the file name shown (it must match the class name).
+//
+// HOW TO RUN:
+//   Compile:  javac Server.java Client.java
+//   Terminal 1 (SERVER):  java Server
+//   Terminal 2 (CLIENT):  java Client
+//   Note: No input needed. For a wired network use 2 PCs on LAN: change IP in Client.java to the server PC's IP.
+//   Wireshark filter:  tcp.port == 5000 || udp.port == 6000
+// ======================================================================
+
+
+// ======================================================================
+// ----- START OF FILE 1: Server.java -----
+// SERVER - run FIRST in Terminal 1  ->  java Server
+// ======================================================================
+
+import java.io.*;
+import java.net.*;
+
+
+public class Server {
+
+
+    public static void main(String[] args) throws Exception {
+
+
+        // TCP Communication
+        ServerSocket serverSocket = new ServerSocket(5000);
+        DatagramSocket udpSocket = new DatagramSocket(6000);
+
+
+        System.out.println("Waiting for TCP connection...");
+
+
+        Socket socket = serverSocket.accept();
+
+
+        DataInputStream din =
+            new DataInputStream(socket.getInputStream());
+
+
+        DataOutputStream dout =
+            new DataOutputStream(socket.getOutputStream());
+
+
+        System.out.println("TCP Client: " + din.readUTF());
+
+
+        dout.writeUTF("Hello from TCP Server");
+
+
+        socket.close();
+        serverSocket.close();
+
+
+        // UDP Communication
+        System.out.println("Waiting for UDP packet...");
+
+
+        byte[] buffer = new byte[1024];
+
+
+        DatagramPacket packet =
+            new DatagramPacket(buffer, buffer.length);
+
+
+        udpSocket.receive(packet);
+
+
+        String message = new String(
+            packet.getData(), 0, packet.getLength()
+        );
+
+
+        System.out.println("UDP Client: " + message);
+
+
+        byte[] reply = "Hello from UDP Server".getBytes();
+
+
+        DatagramPacket response = new DatagramPacket(
+            reply, reply.length,
+            packet.getAddress(), packet.getPort()
+        );
+
+
+        udpSocket.send(response);
+
+
+        udpSocket.close();
+    }
+}
+
+// ======================================================================
+// ----- END OF FILE 1: Server.java -----
+// ======================================================================
+
+
+// ======================================================================
+// ----- START OF FILE 2: Client.java -----
+// CLIENT - run SECOND in Terminal 2  ->  java Client
+// ======================================================================
+
+import java.io.*;
+import java.net.*;
+
+
+public class Client {
+
+
+    public static void main(String[] args) throws Exception {
+
+
+        String IP = "127.0.0.1";
+
+
+        // TCP Communication
+        Socket socket = new Socket(IP, 5000);
+
+
+        DataInputStream din =
+            new DataInputStream(socket.getInputStream());
+
+
+        DataOutputStream dout =
+            new DataOutputStream(socket.getOutputStream());
+
+
+        dout.writeUTF("Hello from TCP Client");
+
+
+        System.out.println("TCP Server: " + din.readUTF());
+
+
+        socket.close();
+
+
+        // UDP Communication
+        DatagramSocket udpSocket = new DatagramSocket();
+
+
+        byte[] data = "Hello from UDP Client".getBytes();
+
+
+        DatagramPacket packet = new DatagramPacket(
+            data, data.length,
+            InetAddress.getByName(IP), 6000
+        );
+
+
+        udpSocket.send(packet);
+
+
+        byte[] buffer = new byte[1024];
+
+
+        DatagramPacket response =
+            new DatagramPacket(buffer, buffer.length);
+
+
+        udpSocket.receive(response);
+
+
+        String message = new String(
+            response.getData(), 0, response.getLength()
+        );
+
+
+        System.out.println("UDP Server: " + message);
+
+
+        udpSocket.close();
+    }
+}
+
+// ======================================================================
+// ----- END OF FILE 2: Client.java -----
+// ======================================================================
