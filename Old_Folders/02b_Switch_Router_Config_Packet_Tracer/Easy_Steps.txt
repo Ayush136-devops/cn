@@ -15,8 +15,8 @@ Pick the Copper Straight-Through cable (solid black line):
    PC1               Switch0 Fa0/2
    PC2               Switch1 Fa0/1
    PC3               Switch1 Fa0/2
-   Switch0 Gig0/1    Router Gig0/0
-   Switch1 Gig0/1    Router Gig0/1
+   Switch0 Gig0/1    Router0 Gig0/0
+   Switch1 Gig0/1    Router0 Gig0/1
 
 You can use the lightning bolt for the 4 PC cables. Connect the two router
 cables manually, because the router ports must match the IPs below.
@@ -35,8 +35,8 @@ Each PC -> Desktop -> IP Configuration:
 The mask is 255.255.255.0 for all of them.
 
 
-4. ROUTER: click Router -> CLI
-------------------------------
+4. ROUTER: click Router0 -> CLI
+-------------------------------
 If it asks "Would you like to enter the initial configuration dialog?",
 type no and press Enter. Then paste all of this at once:
 

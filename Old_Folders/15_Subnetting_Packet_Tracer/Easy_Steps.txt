@@ -2,7 +2,7 @@ Subnetting + IP addressing, minimum effort (1 router, 2 switches, 4 PCs)
 =======================================================================
 
 PC0 -+                              +- PC2
-     Switch0 -- R0 -- Switch1
+     Switch0 -- Router0 -- Switch1
 PC1 -+  Subnet 1         Subnet 2   +- PC3
     192.168.1.0/25   192.168.1.128/25
 
@@ -33,8 +33,8 @@ Drag in 1 Router (2911), 2 Switches (2960) and 4 PCs.
    PC1               Switch0         lightning bolt (auto)
    PC2               Switch1         lightning bolt (auto)
    PC3               Switch1         lightning bolt (auto)
-   Switch0 Gig0/1    R0 Gig0/0       Copper Straight-Through
-   Switch1 Gig0/1    R0 Gig0/1       Copper Straight-Through
+   Switch0 Gig0/1    Router0 Gig0/0  Copper Straight-Through
+   Switch1 Gig0/1    Router0 Gig0/1  Copper Straight-Through
 
 Connect the two router cables manually so the ports match the IPs below.
 
@@ -51,13 +51,13 @@ Mask is 255.255.255.128 for ALL PCs (type it in, it does not fill in by itself).
    PC3    192.168.1.131    192.168.1.129    2
 
 
-5. ROUTER: Router -> CLI
-------------------------
+5. ROUTER: click Router0 -> CLI
+-------------------------------
 If it asks "initial configuration dialog?", type no. Then paste:
 
 enable
 configure terminal
-hostname R0
+hostname Router0
 interface gigabitEthernet 0/0
 ip address 192.168.1.1 255.255.255.128
 no shutdown
